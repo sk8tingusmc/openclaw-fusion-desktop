@@ -1,0 +1,117 @@
+{
+  "name": "claw-fusion-desktop",
+  "version": "1.0.0",
+  "productName": "Claw Fusion Desktop",
+  "description": "Claw Fusion Desktop: production-focused hybrid desktop control plane for AI CLIs",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "start": "node scripts/preflight.js && npx concurrently -k \"vite\" \"npx wait-on http://localhost:5173 && node electron/launcher.js\"",
+    "dev": "node scripts/preflight.js && npx concurrently -k \"vite\" \"npx wait-on http://localhost:5173 && node electron/launcher.js\"",
+    "build": "tsc -b && vite build && npm run build:electron && npm run rebuild:native && electron-builder",
+    "build:vite": "vite build",
+    "build:electron": "node scripts/build-electron.js",
+    "rebuild:native": "electron-builder install-app-deps",
+    "preview": "vite preview",
+    "electron:build": "npm run build:vite && npm run build:electron && npm run rebuild:native && electron-builder",
+    "dist": "npm run electron:build",
+    "dist:mac": "npm run build:vite && npm run build:electron && npm run rebuild:native && electron-builder --mac dmg zip",
+    "dist:win": "npm run build:vite && npm run build:electron && npm run rebuild:native && electron-builder --win portable",
+    "dist:linux": "npm run build:vite && npm run build:electron && npm run rebuild:native && electron-builder --linux AppImage",
+    "doctor": "node scripts/doctor.js",
+    "test:doctor": "node node_modules/vitest/vitest.mjs run tests/unit/doctor.test.ts",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "postinstall": "node scripts/install-esbuild-platforms.js",
+    "supervisor:watch": "node scripts/supervisor-loop.js",
+    "supervisor:once": "node scripts/supervisor-loop.js --once"
+  },
+  "keywords": [
+    "ai",
+    "cli",
+    "gemini",
+    "claude",
+    "codex",
+    "electron"
+  ],
+  "author": "Blake",
+  "license": "MIT",
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^8.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@lydell/node-pty": "^1.1.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-search": "^0.16.0",
+    "@xterm/addon-web-links": "^0.11.0",
+    "@xterm/xterm": "^5.5.0",
+    "better-sqlite3": "^12.6.2",
+    "chokidar": "^5.0.0",
+    "node-fetch": "^2.6.9",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20.19.33",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^5.1.4",
+    "autoprefixer": "^10.4.24",
+    "concurrently": "^8.2.2",
+    "electron": "^35.7.5",
+    "electron-builder": "^26.8.1",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.32",
+    "prebuild-install": "^7.1.3",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.0",
+    "vite": "^7.3.1",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.5",
+    "vitest": "^4.0.18",
+    "wait-on": "^9.0.4"
+  },
+  "build": {
+    "appId": "ai.clawfusion.desktop",
+    "productName": "Claw Fusion Desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "assets/**",
+      "package.json"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/Claw Fusion.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/Claw Fusion.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Development"
+    }
+  },
+  "optionalDependencies": {
+    "@esbuild/darwin-arm64": "^0.21.5",
+    "@esbuild/darwin-x64": "^0.21.5",
+    "@esbuild/win32-x64": "^0.21.5"
+  }
+}

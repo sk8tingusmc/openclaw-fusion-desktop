@@ -1,18 +1,36 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+.DS_Store
 
-# Other files and folders
-.settings/
+# Test files
+test.txt
+test2.txt
+test3.txt
+nul
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Build artifacts
+tsconfig.tsbuildinfo
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# Claude Code local settings
+.claude/
+
+# Grok settings
+.grok/
+
+# Stray root images (originals live in public/ and assets/)
+Ai Switcher.png
+Claude_AI_symbol.png
+Gemini.png
+Qwen_logo.png
+
+# Backup files
+*.bak.*
+
+# Reports
+audit-report.json
+
+# Work logs
+app.md
